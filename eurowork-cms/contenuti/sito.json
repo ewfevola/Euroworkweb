@@ -3,7 +3,7 @@
     "titolo": "Infrastrutture sicure ed energia pulita.",
     "testo": "Installiamo e manteniamo barriere di sicurezza e segnaletica stradale, e realizziamo parchi fotovoltaici e agrivoltaici in tutta la Sicilia.",
     "etichetta": "Partinico (PA) · dal 2013",
-    "foto": "img/hero.jpg",
+    "foto": "/img/hero.jpg",
     "descrizione_foto": "Parco fotovoltaico realizzato da EUROWORK, al tramonto",
     "badge_alto_titolo": "Sicurezza",
     "badge_alto_testo": "stradale, il nostro mestiere",
@@ -44,22 +44,22 @@
       },
       {
         "didascalia": "Parco fotovoltaico al tramonto",
-        "immagine": "img/galleria-1.jpg"
+        "immagine": "/img/galleria-1.jpg"
       },
       {
         "immagine": "/img/PHOTO-2025-09-05-22-50-48.jpg"
       },
       {
         "didascalia": "La squadra EUROWORK in un parco fotovoltaico",
-        "immagine": "img/galleria-2.jpg"
+        "immagine": "/img/galleria-2.jpg"
       },
       {
         "didascalia": "Barriere di sicurezza e nuova pavimentazione",
-        "immagine": "img/galleria-3.jpg"
+        "immagine": "/img/galleria-3.jpg"
       },
       {
         "didascalia": "Segnaletica e barriere lungo la strada",
-        "immagine": "img/galleria-4.jpg"
+        "immagine": "/img/galleria-4.jpg"
       },
       {
         "immagine": "/img/3.jpg"
@@ -90,7 +90,7 @@
       },
       {
         "titolo": "Barriere di sicurezza",
-        "foto": "img/barriere.jpg",
+        "foto": "/img/barriere.jpg",
         "inquadratura": "centro"
       },
       {
@@ -99,7 +99,7 @@
       },
       {
         "titolo": "Fotovoltaico",
-        "foto": "img/fotovoltaico.jpg",
+        "foto": "/img/fotovoltaico.jpg",
         "inquadratura": "centro"
       },
       {
@@ -109,7 +109,7 @@
       },
       {
         "titolo": "Segnaletica",
-        "foto": "img/segnaletica.jpg",
+        "foto": "/img/segnaletica.jpg",
         "inquadratura": "centro"
       },
       {
