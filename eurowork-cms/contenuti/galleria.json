@@ -1,0 +1,47 @@
+{
+  "titolo": "I nostri cantieri, da vicino.",
+  "testo": "Scorri le foto dei lavori realizzati dalle nostre squadre in giro per la Sicilia.",
+  "scorrimento_automatico": true,
+  "foto": [
+    {
+      "immagine": "/img/WhatsApp Image 2026-11-12 at 17.48.29 (1)-1.jpeg"
+    },
+    {
+      "didascalia": "Parco fotovoltaico al tramonto",
+      "immagine": "/img/galleria-1.jpg"
+    },
+    {
+      "immagine": "/img/PHOTO-2025-09-05-22-50-48.jpg"
+    },
+    {
+      "didascalia": "La squadra EUROWORK in un parco fotovoltaico",
+      "immagine": "/img/galleria-2.jpg"
+    },
+    {
+      "didascalia": "Barriere di sicurezza e nuova pavimentazione",
+      "immagine": "/img/galleria-3.jpg"
+    },
+    {
+      "didascalia": "Segnaletica e barriere lungo la strada",
+      "immagine": "/img/galleria-4.jpg"
+    },
+    {
+      "immagine": "/img/3.jpg"
+    },
+    {
+      "immagine": "/img/IMG_3050.jpg"
+    },
+    {
+      "immagine": "/img/WhatsApp Image 2026-11-12 at 17.48.28 (1)-1.jpeg"
+    },
+    {
+      "immagine": "/img/PHOTO-2025-07-28-11-41-36.jpg"
+    },
+    {
+      "immagine": "/img/WhatsApp Image 2026-11-23 at 12.56.21 (1)-1.jpeg"
+    },
+    {
+      "immagine": "/img/WhatsApp Image 2026-11-23 at 12.56.21 (2).jpeg"
+    }
+  ]
+}
