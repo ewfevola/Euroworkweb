@@ -262,3 +262,25 @@ content:
       - { name: piva_cf, label: P.IVA e C.F., type: string }
       - { name: rea, label: REA, type: string }
       - { name: camera_commercio, label: Camera di commercio, type: string }
+
+  # ====== 14 · PRIVACY E COOKIE ======
+  - name: privacy
+    label: 14 · Privacy e Cookie
+    type: file
+    path: eurowork-cms/contenuti/privacy.json
+    description: Il testo dell'informativa privacy/cookie e del banner. Si modifica raramente. Dopo modifiche importanti, meglio farla rivedere a un professionista.
+    fields:
+      - { name: titolo, label: Titolo della pagina, type: string }
+      - { name: aggiornamento, label: Data ultimo aggiornamento, type: string }
+      - { name: intro, label: Paragrafo introduttivo, type: text }
+      - { name: banner_testo, label: Testo del banner cookie (in basso), type: text }
+      - { name: banner_ok, label: Pulsante del banner (es. Ho capito), type: string }
+      - { name: link_footer, label: Scritta del link nel footer (es. Privacy e Cookie), type: string }
+      - name: sezioni
+        label: Sezioni dell'informativa
+        type: object
+        list: true
+        description: Ogni voce è un paragrafo con titolo. Premi + per aggiungerne.
+        fields:
+          - { name: titolo, label: Titolo sezione, type: string }
+          - { name: testo, label: Testo, type: text }
