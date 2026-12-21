@@ -1,0 +1,31 @@
+{
+  "indirizzo": "Piazza Vittorio Emanuele, 52",
+  "cap_citta": "90047 Partinico (PA)",
+  "telefono": "091 508 5959",
+  "cellulare": "379 193 1154",
+  "email": "info@eurowork.it",
+  "emails": [
+    {
+      "etichetta": "Ufficio Gare:",
+      "indirizzo": "ufficiogare@eurowork.it"
+    },
+    {
+      "etichetta": "Amministrazione:",
+      "indirizzo": "amministrazione@eurowork.it"
+    }
+  ],
+  "orari": "Lun–ven\n9:30-13:00  \n15:30-19:00",
+  "titolo_riquadro": "Hai un progetto o una gara in arrivo?",
+  "testo_riquadro": "Raccontaci cosa serve e dove: ti ricontattiamo per un sopralluogo e un preventivo.",
+  "etichette": {
+    "cta": "Lavoriamo insieme",
+    "btn_email": "Scrivici",
+    "btn_telefono": "Chiamaci",
+    "sede": "Sede legale",
+    "telefono": "Telefono e fax",
+    "email": "Email",
+    "orari": "Orari",
+    "seguici": "Seguici",
+    "cell": "(cell.)"
+  }
+}

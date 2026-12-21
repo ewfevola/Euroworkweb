@@ -1,0 +1,52 @@
+{
+  "titolo": "Un'impresa giovane con un'esperienza di famiglia.",
+  "paragrafi": [
+    "EUROWORK nasce nel 2013 per iniziativa di Raffaele e Ferdinando Cagnina, che avevano già guidato imprese individuali nello stesso settore e lavorato per società del comparto.",
+    "Fin dall'inizio il progetto ha avuto il sostegno del geometra Francesco Paolo Cagnina, titolare di uno studio di progettazione. Oggi l'impresa conta su professionisti con esperienza pluridecennale."
+  ],
+  "persone": [
+    {
+      "nome": "Raffaele Cagnina",
+      "ruolo": "Responsabile operativo"
+    },
+    {
+      "nome": "Ferdinando Cagnina",
+      "ruolo": "Socio fondatore"
+    },
+    {
+      "nome": "Geom. Francesco Paolo Cagnina",
+      "ruolo": "Progettazione"
+    }
+  ],
+  "tappe": [
+    {
+      "anno": "Anni '70",
+      "titolo": "I primi cantieri",
+      "testo": "Raffaele Cagnina comincia a lavorare nella sicurezza stradale, in Italia e all'estero.",
+      "sigla": "'70",
+      "in_evidenza": false
+    },
+    {
+      "anno": "2003",
+      "titolo": "Crash test a Lione",
+      "testo": "Affianca Tubosider nella sessione di crash test dei dispositivi di sicurezza stradale.",
+      "sigla": "'03",
+      "in_evidenza": false
+    },
+    {
+      "anno": "2012",
+      "titolo": "Medaglia al merito",
+      "testo": "C.M.C. Ravenna premia la qualità del lavoro svolto nell'adeguamento della S.S. 640.",
+      "sigla": "'12",
+      "in_evidenza": false
+    },
+    {
+      "anno": "2013",
+      "titolo": "Nasce EUROWORK S.r.l.",
+      "testo": "La direzione operativa è affidata fin da subito a Raffaele Cagnina.",
+      "sigla": "'13",
+      "in_evidenza": true
+    }
+  ],
+  "etichetta": "Chi siamo"
+}

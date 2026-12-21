@@ -1,0 +1,79 @@
+{
+  "titolo": "Costruiamo, installiamo, manteniamo.",
+  "testo": "Il nostro lavoro principale è la sicurezza stradale, insieme alla realizzazione di impianti fotovoltaici.",
+  "elenco": [
+    {
+      "titolo": "Barriere di sicurezza",
+      "testo": "Installazione e manutenzione di barriere stradali su strade, autostrade, ponti e viadotti.",
+      "icona": "barriere",
+      "in_evidenza": true
+    },
+    {
+      "titolo": "Segnaletica stradale",
+      "testo": "Cartelli verticali, luminosi e non, e segnaletica orizzontale su strade, parcheggi, ponti e gallerie.",
+      "icona": "segnaletica",
+      "in_evidenza": false
+    },
+    {
+      "titolo": "Parchi fotovoltaici e agrivoltaici",
+      "testo": "Realizzazione degli impianti, palificazione e strutture di sostegno a terra, manutenzione.",
+      "icona": "fotovoltaico",
+      "in_evidenza": false
+    },
+    {
+      "titolo": "Barriere antirumore",
+      "testo": "Impianti fonoassorbenti lungo strade e autostrade, dai montanti al montaggio dei pannelli.",
+      "icona": "antirumore",
+      "in_evidenza": false
+    },
+    {
+      "titolo": "Strade, ponti e viadotti",
+      "testo": "Costruzione di strade, autostrade, ponti, viadotti, gallerie e sottopassaggi.",
+      "icona": "strade",
+      "in_evidenza": false
+    },
+    {
+      "titolo": "Guardiania e progettazione",
+      "testo": "Cantieraggio e controllo di tratti stradali pericolosi; progettazione di nuovi dispositivi di protezione.",
+      "icona": "guardiania",
+      "in_evidenza": false
+    }
+  ],
+  "altri": [
+    {
+      "titolo": "Impianti e illuminazione",
+      "voci": [
+        "Illuminazione e segnaletica luminosa per strade, ferrovie, porti, aeroporti, cimiteri e impianti pubblicitari",
+        "Impianti elettrici e cavi di telecomunicazione",
+        "Collettori solari e riscaldamento elettrico",
+        "Impianti antincendio, antifurto e parafulmini",
+        "Ascensori e scale mobili",
+        "Antenne e sistemi di telecomunicazione"
+      ]
+    },
+    {
+      "titolo": "Edilizia e fondazioni",
+      "voci": [
+        "Costruzione generale di edifici",
+        "Coperture e ossature di tetti",
+        "Fondazioni, palificazioni e pozzi d'acqua",
+        "Trivellazioni e perforazioni di sondaggio",
+        "Posa e piegatura di elementi in acciaio",
+        "Demolizioni e sistemazione del terreno",
+        "Strade ferrate e percorsi pedonali",
+        "Tinteggiatura e verniciatura di edifici e strutture",
+        "Posa di vetrate, pellicole e specchi"
+      ]
+    },
+    {
+      "titolo": "Noleggio mezzi",
+      "voci": [
+        "Macchine per costruzione e demolizione, con o senza manovratore",
+        "Gru e macchine movimento terra con operatore",
+        "Pompe per calcestruzzo con operatore",
+        "Autotrasporto con betoniera"
+      ]
+    }
+  ],
+  "etichetta": "Servizi"
+}

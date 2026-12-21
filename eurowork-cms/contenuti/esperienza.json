@@ -1,0 +1,48 @@
+{
+  "titolo": "Grandi cantieri, gestiti in prima persona.",
+  "testo": "Prima di fondare EUROWORK, Raffaele Cagnina ha diretto grandi cantieri per conto di Pizzarotti & C. S.p.A., coordinando in autonomia squadre numerose.",
+  "clienti_titolo": "Ha lavorato su incarico di:",
+  "clienti": [
+    "C.M.C.",
+    "Pizzarotti",
+    "Tubosider",
+    "Marcegaglia",
+    "Fracasso",
+    "Imeva",
+    "ANAS",
+    "S.I.E.S.S.",
+    "Bianchini",
+    "Consorzi stradali"
+  ],
+  "premio_titolo": "Medaglia al merito, S.S. 640",
+  "premio_testo": "Riconoscimento di C.M.C. Ravenna per la qualità del lavoro in cantiere.",
+  "tratte": [
+    {
+      "nome": "Castelvetrano – Mazara del Vallo",
+      "valore": "60 km",
+      "barra": 100
+    },
+    {
+      "nome": "Catania – Siracusa",
+      "valore": "30 km",
+      "barra": 50
+    },
+    {
+      "nome": "Catania – Messina",
+      "valore": "15 km",
+      "barra": 25
+    },
+    {
+      "nome": "Palermo – Catania",
+      "valore": "A19",
+      "barra": 0
+    },
+    {
+      "nome": "Salerno – Reggio Calabria",
+      "valore": "A2",
+      "barra": 0
+    }
+  ],
+  "etichetta": "Esperienza",
+  "tratte_titolo": "Tratte dirette"
+}
