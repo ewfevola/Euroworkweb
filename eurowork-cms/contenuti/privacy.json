@@ -1,0 +1,46 @@
+{
+  "titolo": "Privacy e Cookie Policy",
+  "aggiornamento": "21 dicembre 2026",
+  "intro": "La presente informativa descrive come EUROWORK S.r.l. tratta i dati personali degli utenti che visitano questo sito, ai sensi del Regolamento (UE) 2016/679 (GDPR) e della normativa italiana vigente. Questo è un sito vetrina: non raccoglie dati tramite moduli online e non utilizza strumenti di profilazione o pubblicità.",
+  "banner_testo": "Questo sito utilizza solo cookie tecnici necessari al suo corretto funzionamento. Non usiamo cookie di profilazione o pubblicitari.",
+  "banner_ok": "Ho capito",
+  "link_footer": "Privacy e Cookie",
+  "sezioni": [
+    {
+      "titolo": "Titolare del trattamento",
+      "testo": "Il titolare del trattamento è EUROWORK S.r.l., con sede in Piazza Vittorio Emanuele, 52 – 90047 Partinico (PA), P.IVA e C.F. 06180030824. Per qualsiasi richiesta relativa ai tuoi dati puoi scrivere a info@eurowork.it o telefonare al 091 508 5959."
+    },
+    {
+      "titolo": "Quali dati trattiamo",
+      "testo": "Il sito non contiene moduli di contatto: per navigare non ti viene chiesto alcun dato. Se ci scrivi via email o ci telefoni usando i recapiti indicati, tratteremo i dati che ci fornisci spontaneamente (nome, indirizzo email, numero di telefono e contenuto del messaggio) al solo scopo di risponderti. Come ogni sito web, inoltre, i server che ospitano il sito registrano automaticamente alcuni dati tecnici (ad esempio l'indirizzo IP, la data e l'ora della visita e il tipo di browser) per motivi di sicurezza e di corretto funzionamento."
+    },
+    {
+      "titolo": "Perché trattiamo i dati e base giuridica",
+      "testo": "Trattiamo i dati per rispondere alle tue richieste di contatto (esecuzione di misure precontrattuali e legittimo interesse a dialogare con chi ci contatta) e per garantire la sicurezza e il funzionamento tecnico del sito (legittimo interesse). Non utilizziamo i tuoi dati per invii pubblicitari né per attività di profilazione."
+    },
+    {
+      "titolo": "Cookie e tecnologie simili",
+      "testo": "Questo sito utilizza esclusivamente cookie (e tecnologie equivalenti come il 'localStorage' del browser) di tipo tecnico, necessari al funzionamento del sito. In particolare viene salvata nel tuo browser una semplice informazione per ricordare che hai già visualizzato l'avviso sui cookie, così da non riproporlo a ogni visita. I cookie tecnici non richiedono il tuo consenso. Il sito NON utilizza cookie di profilazione, cookie pubblicitari né strumenti di statistica di terze parti (come Google Analytics). I caratteri tipografici (font) sono ospitati direttamente sul sito e non comportano collegamenti o trasferimenti di dati verso server esterni."
+    },
+    {
+      "titolo": "Soggetti a cui comunichiamo i dati",
+      "testo": "I dati non vengono diffusi né ceduti a terzi per finalità commerciali. Possono essere trattati, per nostro conto e nel rispetto del GDPR, dai fornitori che ci aiutano a far funzionare il sito e le comunicazioni: in particolare il fornitore di hosting del sito (pubblicato tramite GitHub Pages – GitHub, Inc.) e il fornitore del servizio di posta elettronica (Aruba S.p.A.) con cui gestiamo le email aziendali. Alcuni di questi fornitori possono trattare dati anche al di fuori dell'Unione Europea, con le garanzie previste dal GDPR (clausole contrattuali standard o decisioni di adeguatezza)."
+    },
+    {
+      "titolo": "Collegamenti ai social network",
+      "testo": "Il sito può contenere collegamenti alle nostre pagine sui social network (ad esempio Facebook, Instagram, LinkedIn). Cliccando su queste icone vieni indirizzato a siti esterni che dispongono di proprie informative sulla privacy, delle quali ti invitiamo a prendere visione. EUROWORK S.r.l. non è responsabile del trattamento dei dati effettuato da tali piattaforme."
+    },
+    {
+      "titolo": "Per quanto tempo conserviamo i dati",
+      "testo": "Conserviamo i dati di contatto che ci fornisci per il tempo necessario a gestire la tua richiesta e, successivamente, nei limiti previsti dagli obblighi di legge. I dati tecnici dei server (log) sono conservati per brevi periodi, salvo necessità legate alla sicurezza o all'accertamento di reati."
+    },
+    {
+      "titolo": "I tuoi diritti",
+      "testo": "In qualsiasi momento puoi chiedere l'accesso ai tuoi dati, la loro rettifica o cancellazione, la limitazione o l'opposizione al trattamento e la portabilità, secondo gli articoli da 15 a 22 del GDPR. Per esercitare questi diritti scrivi a info@eurowork.it. Hai inoltre il diritto di proporre reclamo all'Autorità Garante per la protezione dei dati personali (www.garanteprivacy.it)."
+    },
+    {
+      "titolo": "Modifiche a questa informativa",
+      "testo": "Potremo aggiornare questa informativa per adeguarla a novità normative o a modifiche del sito. La versione aggiornata sarà sempre disponibile in questa pagina, con l'indicazione della data di ultimo aggiornamento."
+    }
+  ]
+}
