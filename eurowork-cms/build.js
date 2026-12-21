@@ -27,6 +27,7 @@ const num = (t) => { const m = String(t ?? '').match(/^\s*([\d.,]+)(.*)$/); retu
 
 const a = d.apertura || {}, sv = d.servizi || {}, cs = d.chi_siamo || {}, es = d.esperienza || {};
 const lv = d.lavori || {}, g = d.galleria || {}, q = d.qualificazioni || {}, c = d.contatti || {}, ds = d.dati_societari || {}, social = d.social || {};
+const mn = d.menu || {}, ce = c.etichette || {};
 const fotoG = lista(g.foto).filter((f) => f && f.immagine);
 const heroImgs = [...new Set([a.foto, ...lista(lv.elenco).map((l)=>l.foto), ...fotoG.map((f)=>f.immagine)].filter(Boolean))].slice(0,5);
 
@@ -65,11 +66,11 @@ const html = `<!doctype html>
     <a href="#top" class="logo" aria-label="EUROWORK"><img src="${LOGO}" alt="EUROWORK"></a>
     <button class="menuico" aria-expanded="false" aria-controls="menu" onclick="const u=document.getElementById('menu');this.setAttribute('aria-expanded',u.classList.toggle('aperto'))"><span></span><span></span></button>
     <nav><ul id="menu" onclick="this.classList.remove('aperto')">
-      <li><a href="#servizi">Servizi</a></li>
-      <li><a href="#storia">Azienda</a></li>
-      <li><a href="#lavori">Lavori</a></li>
-      ${fotoG.length ? '<li><a href="#galleria">Galleria</a></li>' : ''}
-      <li><a href="#contatti" class="linkcta">Contatti</a></li>
+      <li><a href="#servizi">${esc(mn.servizi||'Servizi')}</a></li>
+      <li><a href="#storia">${esc(mn.azienda||'Azienda')}</a></li>
+      <li><a href="#lavori">${esc(mn.lavori||'Lavori')}</a></li>
+      ${fotoG.length ? `<li><a href="#galleria">${esc(mn.galleria||'Galleria')}</a></li>` : ''}
+      <li><a href="#contatti" class="linkcta">${esc(mn.contatti||'Contatti')}</a></li>
     </ul></nav>
   </div>
 </header>
@@ -85,7 +86,7 @@ const html = `<!doctype html>
     <h1>${esc(a.titolo)}</h1>
     <div class="hero-foot">
       <p>${br(a.testo)}</p>
-      <a href="#servizi" class="scopri">Scopri cosa facciamo <span>↓</span></a>
+      <a href="#servizi" class="scopri">${esc(a.scopri||'Scopri cosa facciamo')} <span>↓</span></a>
     </div>
   </div>
 </section>
@@ -99,7 +100,7 @@ const html = `<!doctype html>
 <section id="servizi" class="sez chiaro">
   <div class="wrap">
     <div class="testa">
-      <span class="lbl">Servizi</span>
+      <span class="lbl">${esc(sv.etichetta||'Servizi')}</span>
       <h2>${esc(sv.titolo)}</h2>
       <p class="guida">${br(sv.testo)}</p>
     </div>
@@ -118,7 +119,7 @@ const html = `<!doctype html>
 <section id="storia" class="sez storia-sez">
   <div class="wrap storia">
     <div>
-      <span class="lbl">Chi siamo</span>
+      <span class="lbl">${esc(cs.etichetta||'Chi siamo')}</span>
       <h2>${esc(cs.titolo)}</h2>
       ${lista(cs.paragrafi).map((p) => `<p class="corpo">${br(p)}</p>`).join('')}
       <div class="persone">
@@ -134,14 +135,14 @@ const html = `<!doctype html>
 <section id="esperienza" class="sez chiaro">
   <div class="wrap esp">
     <div class="esp-testo">
-      <span class="lbl">Esperienza</span>
+      <span class="lbl">${esc(es.etichetta||'Esperienza')}</span>
       <h2>${esc(es.titolo)}</h2>
       <p class="corpo">${br(es.testo)}</p>
       ${lista(es.clienti).length ? `<div class="clienti"><span class="mini">${esc(es.clienti_titolo)}</span><div class="loghi">${lista(es.clienti).map((x) => `<span>${esc(x)}</span>`).join('')}</div></div>` : ''}
       ${es.premio_titolo ? `<div class="premio"><b>${esc(es.premio_titolo)}</b><span>${esc(es.premio_testo)}</span></div>` : ''}
     </div>
     <div class="tratte" id="tratte">
-      <span class="mini">Tratte dirette</span>
+      <span class="mini">${esc(es.tratte_titolo||'Tratte dirette')}</span>
       ${lista(es.tratte).map((t) => { const b = Math.max(0, Math.min(100, Number(t.barra) || 0));
         return `<div class="tratta"><div class="riga"><b>${esc(t.nome)}</b><strong>${esc(t.valore)}</strong></div>${b ? `<div class="barra"><i style="--l:${b}%"></i></div>` : '<div class="barra vuota"></div>'}</div>`; }).join('')}
     </div>
@@ -150,7 +151,7 @@ const html = `<!doctype html>
 
 <section id="lavori" class="sez lavori-sez">
   <div class="wrap">
-    <div class="testa"><span class="lbl">Cantieri</span><h2>${esc(lv.titolo)}</h2></div>
+    <div class="testa"><span class="lbl">${esc(lv.etichetta||'Cantieri')}</span><h2>${esc(lv.titolo)}</h2></div>
   </div>
   <div class="wrap lavori">
     ${lista(lv.elenco).map((l, i) => `<article class="lavoro">
@@ -162,7 +163,7 @@ const html = `<!doctype html>
 
 ${fotoG.length ? `<section id="galleria" class="sez galleria-sez">
   <div class="wrap">
-    <div class="testa"><span class="lbl">Galleria</span><h2>${esc(g.titolo)}</h2>${g.testo ? `<p class="guida">${br(g.testo)}</p>` : ''}</div>
+    <div class="testa"><span class="lbl">${esc(g.etichetta||'Galleria')}</span><h2>${esc(g.titolo)}</h2>${g.testo ? `<p class="guida">${br(g.testo)}</p>` : ''}</div>
   </div>
   <div class="galleria" data-auto="${g.scorrimento_automatico ? '1' : '0'}" aria-label="Galleria foto">
     <div class="slides" tabindex="0">
@@ -175,7 +176,7 @@ ${fotoG.length ? `<section id="galleria" class="sez galleria-sez">
 
 <section class="sez chiaro qual-sez">
   <div class="wrap">
-    <div class="testa"><span class="lbl">Qualificazioni</span><h2>${esc(q.titolo)}</h2></div>
+    <div class="testa"><span class="lbl">${esc(q.etichetta||'Qualificazioni')}</span><h2>${esc(q.titolo)}</h2></div>
     <div class="qual">
       ${lista(q.elenco).map((x) => `<div class="q"><b>${esc(x.titolo)}</b><span>${esc(x.testo)}</span></div>`).join('')}
     </div>
@@ -185,25 +186,25 @@ ${fotoG.length ? `<section id="galleria" class="sez galleria-sez">
 <section id="contatti" class="sez contatti-sez">
   <div class="wrap">
     <div class="cta-fine">
-      <span class="lbl">Lavoriamo insieme</span>
+      <span class="lbl">${esc(ce.cta||'Lavoriamo insieme')}</span>
       <h2>${esc(c.titolo_riquadro)}</h2>
       <p class="guida">${br(c.testo_riquadro)}</p>
       <div class="azioni">
-        ${(()=>{const em=c.email || (lista(c.emails).find((e)=>e && e.indirizzo)||{}).indirizzo; return em ? `<a class="btn" href="mailto:${esc(em)}?subject=Richiesta%20informazioni">Scrivici</a>` : '';})()}
-        ${c.telefono ? `<a class="btn ghost" href="tel:${tel(c.telefono)}">Chiamaci</a>` : ''}
+        ${(()=>{const em=c.email || (lista(c.emails).find((e)=>e && e.indirizzo)||{}).indirizzo; return em ? `<a class="btn" href="mailto:${esc(em)}?subject=Richiesta%20informazioni">${esc(ce.btn_email||'Scrivici')}</a>` : '';})()}
+        ${c.telefono ? `<a class="btn ghost" href="tel:${tel(c.telefono)}">${esc(ce.btn_telefono||'Chiamaci')}</a>` : ''}
       </div>
     </div>
     <div class="contatti">
-      <div class="contatto"><span class="mini">Sede legale</span><p>${esc(c.indirizzo)}<br>${esc(c.cap_citta)}</p></div>
-      <div class="contatto"><span class="mini">Telefono e fax</span><p>${c.telefono ? `<a href="tel:${tel(c.telefono)}">${esc(c.telefono)}</a>` : ''}${c.cellulare ? `<br><a href="tel:${tel(c.cellulare)}">${esc(c.cellulare)}</a> (cell.)` : ''}</p></div>
-      <div class="contatto"><span class="mini">Email</span><p>${[
+      <div class="contatto"><span class="mini">${esc(ce.sede||'Sede legale')}</span><p>${esc(c.indirizzo)}<br>${esc(c.cap_citta)}</p></div>
+      <div class="contatto"><span class="mini">${esc(ce.telefono||'Telefono e fax')}</span><p>${c.telefono ? `<a href="tel:${tel(c.telefono)}">${esc(c.telefono)}</a>` : ''}${c.cellulare ? `<br><a href="tel:${tel(c.cellulare)}">${esc(c.cellulare)}</a> ${esc(ce.cell||'(cell.)')}` : ''}</p></div>
+      <div class="contatto"><span class="mini">${esc(ce.email||'Email')}</span><p>${[
         c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : '',
         ...lista(c.emails).filter((e)=>e && e.indirizzo).map((e)=>`${e.etichetta ? `<span class="et">${esc(e.etichetta)}</span>` : ''}<a href="mailto:${esc(e.indirizzo)}">${esc(e.indirizzo)}</a>`),
         c.pec ? `<span class="et">PEC</span>${esc(c.pec)}` : ''
       ].filter(Boolean).join('<br>')}</p></div>
-      ${c.orari ? `<div class="contatto"><span class="mini">Orari</span><p>${br(c.orari)}</p></div>` : ''}
+      ${c.orari ? `<div class="contatto"><span class="mini">${esc(ce.orari||'Orari')}</span><p>${br(c.orari)}</p></div>` : ''}
     </div>
-    ${socialRow() ? `<div class="seguici"><span class="mini">Seguici</span>${socialRow()}</div>` : ''}
+    ${socialRow() ? `<div class="seguici"><span class="mini">${esc(ce.seguici||'Seguici')}</span>${socialRow()}</div>` : ''}
   </div>
 </section>
 </main>
