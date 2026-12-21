@@ -1,248 +1,127 @@
 # Configurazione del pannello Pages CMS (app.pagescms.org)
+# Ogni sezione del sito è una scheda a sé, modificabile da sola.
 media:
   input: eurowork-cms/img
   output: /img
   extensions: [jpg, jpeg, png, webp, gif, svg, avif, JPG, JPEG, PNG, WEBP, GIF, HEIC, heic]
 
 content:
-  # ============================================================
-  #  SEZIONE 1 — Contenuti del sito (tutto tranne Galleria e Lavori)
-  # ============================================================
-  - name: sito
-    label: Contenuti del sito
+
+  # ====== 1 · APERTURA ======
+  - name: apertura
+    label: 1 · Apertura
     type: file
-    path: eurowork-cms/contenuti/sito.json
-    description: Le sezioni principali del sito. Galleria e Lavori ora si modificano dalle loro voci qui a fianco. Premi Save dopo le modifiche; il sito si aggiorna da solo dopo circa un minuto.
+    path: eurowork-cms/contenuti/apertura.json
+    description: La prima schermata, con lo slideshow di foto e il titolo grande. Premi Save dopo le modifiche.
     fields:
+      - { name: titolo, label: Titolo grande, type: string }
+      - { name: testo, label: Frase sotto il titolo, type: text }
+      - { name: etichetta, label: Etichetta piccola sopra il titolo, type: string }
+      - { name: scopri, label: "Pulsante 'Scopri cosa facciamo'", type: string }
+      - { name: foto, label: Prima foto dello slideshow, type: image, description: "Le altre foto dello slideshow sono prese in automatico da Lavori e Galleria." }
+      - { name: descrizione_foto, label: Descrizione della foto (per chi non vede e per Google), type: string }
+      - { name: badge_alto_titolo, label: Etichetta sulla foto (in alto) - titolo, type: string }
+      - { name: badge_alto_testo, label: Etichetta sulla foto (in alto) - testo, type: string }
+      - { name: badge_basso_titolo, label: Etichetta sulla foto (in basso) - titolo, type: string }
+      - { name: badge_basso_testo, label: Etichetta sulla foto (in basso) - testo, type: string }
 
-      # ---------- 1. APERTURA ----------
-      - name: apertura
-        label: 1 · Apertura (cima del sito)
-        type: object
-        description: La prima schermata, con lo slideshow di foto e il titolo grande.
-        fields:
-          - { name: titolo, label: Titolo grande, type: string }
-          - { name: testo, label: Frase sotto il titolo, type: text }
-          - { name: etichetta, label: Etichetta piccola sopra il titolo, type: string }
-          - { name: scopri, label: "Pulsante 'Scopri cosa facciamo' (sotto la frase)", type: string }
-          - { name: foto, label: Prima foto dello slideshow, type: image, description: "Le altre foto dello slideshow sono prese in automatico da Lavori e Galleria." }
-          - { name: descrizione_foto, label: Descrizione della foto (per chi non vede e per Google), type: string }
-          - { name: badge_alto_titolo, label: Etichetta sulla foto (in alto) - titolo, type: string }
-          - { name: badge_alto_testo, label: Etichetta sulla foto (in alto) - testo, type: string }
-          - { name: badge_basso_titolo, label: Etichetta sulla foto (in basso) - titolo, type: string }
-          - { name: badge_basso_testo, label: Etichetta sulla foto (in basso) - testo, type: string }
-
-      # ---------- 2. CONTATTI ----------
-      - name: contatti
-        label: 2 · Contatti
-        type: object
-        description: Indirizzo, telefono, email e orari mostrati in fondo al sito.
-        fields:
-          - { name: indirizzo, label: Indirizzo (via e civico), type: string }
-          - { name: cap_citta, label: CAP e città, type: string }
-          - { name: telefono, label: Telefono, type: string }
-          - { name: cellulare, label: Cellulare, type: string }
-          - { name: email, label: Email, type: string }
-          - name: emails
-            label: Altre email (per reparto o persona)
-            type: object
-            list: true
-            description: Aggiungi altri indirizzi, ognuno con un'etichetta. Premi + per aggiungerne.
-            fields:
-              - { name: etichetta, label: Etichetta (es. Amministrazione), type: string }
-              - { name: indirizzo, label: Indirizzo email, type: string }
-          - { name: pec, label: PEC (lascia vuoto se non c'è), type: string }
-          - { name: orari, label: Orari, type: text, description: "Vai a capo per separare le righe. Lascia vuoto per nascondere gli orari." }
-          - { name: titolo_riquadro, label: Riquadro finale - titolo, type: string }
-          - { name: testo_riquadro, label: Riquadro finale - testo, type: text }
-          - name: etichette
-            label: Diciture e pulsanti (si cambiano di rado)
-            type: object
-            description: Le piccole scritte fisse della sezione contatti. Lascia vuoto un campo per tenere la scritta attuale.
-            fields:
-              - { name: cta, label: "Etichetta sopra il titolo del riquadro (es. Lavoriamo insieme)", type: string }
-              - { name: btn_email, label: "Pulsante email (es. Scrivici)", type: string }
-              - { name: btn_telefono, label: "Pulsante telefono (es. Chiamaci)", type: string }
-              - { name: sede, label: "Dicitura 'Sede legale'", type: string }
-              - { name: telefono, label: "Dicitura 'Telefono e fax'", type: string }
-              - { name: email, label: "Dicitura 'Email'", type: string }
-              - { name: orari, label: "Dicitura 'Orari'", type: string }
-              - { name: seguici, label: "Dicitura 'Seguici'", type: string }
-              - { name: cell, label: "Scritta dopo il cellulare (es. (cell.))", type: string }
-
-      # ---------- 3. SOCIAL ----------
-      - name: social
-        label: 3 · Social (Facebook, Instagram, LinkedIn)
-        type: object
-        description: Incolla l'indirizzo completo delle vostre pagine. Lascia vuoto un campo per non mostrare quell'icona.
-        fields:
-          - { name: facebook, label: Facebook, type: string, description: "Es. https://www.facebook.com/nomepagina" }
-          - { name: instagram, label: Instagram, type: string, description: "Es. https://www.instagram.com/nomeprofilo" }
-          - { name: linkedin, label: LinkedIn, type: string, description: "Es. https://www.linkedin.com/company/nomeazienda" }
-
-      # ---------- 4. NUMERI ----------
-      - name: numeri
-        label: 4 · Numeri in evidenza
-        type: object
-        list: true
-        description: I quattro dati grandi sotto l'apertura (anno, km, ecc.).
-        fields:
-          - { name: valore, label: Numero o parola grande, type: string }
-          - { name: descrizione, label: Descrizione sotto, type: string }
-
-      # ---------- 5. SERVIZI ----------
-      - name: servizi
-        label: 5 · Servizi
-        type: object
-        description: L'elenco dei servizi e le tendine con gli altri lavori.
-        fields:
-          - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
-          - { name: titolo, label: Titolo sezione, type: string }
-          - { name: testo, label: Testo introduttivo, type: text }
-          - name: elenco
-            label: Servizi principali
-            type: object
-            list: true
-            fields:
-              - { name: titolo, label: Titolo, type: string }
-              - { name: testo, label: Testo, type: text }
-              - name: icona
-                label: Icona
-                type: select
-                options:
-                  values: [barriere, segnaletica, fotovoltaico, antirumore, strade, guardiania, edilizia, mezzi]
-              - { name: in_evidenza, label: Riquadro in evidenza (in rosso), type: boolean }
-          - name: altri
-            label: Altri servizi (tendine a scomparsa)
-            type: object
-            list: true
-            fields:
-              - { name: titolo, label: Titolo tendina, type: string }
-              - { name: voci, label: Voci dell'elenco, type: string, list: true }
-
-      # ---------- 6. CHI SIAMO ----------
-      - name: chi_siamo
-        label: 6 · Chi siamo
-        type: object
-        description: Testo di presentazione, persone e tappe della storia.
-        fields:
-          - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
-          - { name: titolo, label: Titolo, type: string }
-          - { name: paragrafi, label: Paragrafi di testo, type: text, list: true }
-          - name: persone
-            label: Persone
-            type: object
-            list: true
-            fields:
-              - { name: nome, label: Nome, type: string }
-              - { name: ruolo, label: Ruolo, type: string }
-          - name: tappe
-            label: Tappe della storia
-            type: object
-            list: true
-            fields:
-              - { name: anno, label: Anno, type: string }
-              - { name: titolo, label: Titolo, type: string }
-              - { name: testo, label: Testo, type: text }
-              - { name: sigla, label: Sigla nel cerchio (es. '13), type: string }
-              - { name: in_evidenza, label: Tappa in evidenza (in rosso), type: boolean }
-
-      # ---------- 7. ESPERIENZA ----------
-      - name: esperienza
-        label: 7 · Esperienza
-        type: object
-        description: Committenti, riconoscimento e tratte stradali con le barre.
-        fields:
-          - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
-          - { name: titolo, label: Titolo, type: string }
-          - { name: testo, label: Testo, type: text }
-          - { name: tratte_titolo, label: "Titoletto sopra le barre (es. Tratte dirette)", type: string }
-          - { name: clienti_titolo, label: Frase sopra i committenti, type: string }
-          - { name: clienti, label: Committenti, type: string, list: true }
-          - { name: premio_titolo, label: Riconoscimento - titolo, type: string }
-          - { name: premio_testo, label: Riconoscimento - testo, type: string }
-          - name: tratte
-            label: Tratte stradali
-            type: object
-            list: true
-            fields:
-              - { name: nome, label: Tratta, type: string }
-              - { name: valore, label: Km o sigla, type: string }
-              - { name: barra, label: Lunghezza barra (0-100; 0 = nessuna barra), type: number }
-
-      # ---------- 8. QUALIFICAZIONI ----------
-      - name: qualificazioni
-        label: 8 · Qualificazioni
-        type: object
-        description: Le certificazioni e le classifiche SOA.
-        fields:
-          - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
-          - { name: titolo, label: Titolo sezione, type: string }
-          - name: elenco
-            label: Qualificazioni
-            type: object
-            list: true
-            fields:
-              - { name: titolo, label: Nome (es. SOA OS12-A), type: string }
-              - { name: testo, label: Descrizione, type: string }
-
-      # ---------- IMPOSTAZIONI (si modificano raramente) ----------
-      - name: seo
-        label: Impostazioni · Google (titolo e descrizione)
-        type: object
-        description: Come appare il sito nei risultati di Google. Si modifica raramente.
-        fields:
-          - { name: titolo, label: Titolo su Google, type: string }
-          - { name: descrizione, label: Descrizione su Google, type: text }
-
-      - name: dati_societari
-        label: Impostazioni · Dati societari (piè di pagina)
-        type: object
-        description: Dati legali mostrati in fondo al sito. Si modificano raramente.
-        fields:
-          - { name: ragione_sociale, label: Ragione sociale, type: string }
-          - { name: piva_cf, label: P.IVA e C.F., type: string }
-          - { name: rea, label: REA, type: string }
-          - { name: camera_commercio, label: Camera di commercio, type: string }
-
-      - name: menu
-        label: Impostazioni · Menù in alto
-        type: object
-        description: Le voci cliccabili del menù in cima al sito. Si modificano raramente.
-        fields:
-          - { name: servizi, label: "Voce 'Servizi'", type: string }
-          - { name: azienda, label: "Voce 'Azienda'", type: string }
-          - { name: lavori, label: "Voce 'Lavori'", type: string }
-          - { name: galleria, label: "Voce 'Galleria'", type: string }
-          - { name: contatti, label: "Voce 'Contatti'", type: string }
-
-  # ============================================================
-  #  SEZIONE 2 — Galleria foto (sezione a parte)
-  # ============================================================
-  - name: galleria
-    label: Galleria foto
+  # ====== 2 · NUMERI ======
+  - name: numeri
+    label: 2 · Numeri in evidenza
     type: file
-    path: eurowork-cms/contenuti/galleria.json
-    description: Le foto che scorrono nella sezione Galleria del sito. Aggiungine o togline quante vuoi. Premi Save quando hai finito.
+    list: true
+    path: eurowork-cms/contenuti/numeri.json
+    description: I quattro dati grandi sotto l'apertura (anno, km, ecc.). Premi + per aggiungerne.
+    fields:
+      - { name: valore, label: Numero o parola grande, type: string }
+      - { name: descrizione, label: Descrizione sotto, type: string }
+
+  # ====== 3 · SERVIZI ======
+  - name: servizi
+    label: 3 · Servizi
+    type: file
+    path: eurowork-cms/contenuti/servizi.json
+    description: L'elenco dei servizi e le tendine con gli altri lavori.
     fields:
       - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
       - { name: titolo, label: Titolo sezione, type: string }
-      - { name: testo, label: Testo sotto il titolo, type: text }
-      - { name: scorrimento_automatico, label: Scorrimento automatico, type: boolean }
-      - name: foto
-        label: Foto
+      - { name: testo, label: Testo introduttivo, type: text }
+      - name: elenco
+        label: Servizi principali
         type: object
         list: true
-        description: Premi + per aggiungere una foto.
         fields:
-          - { name: didascalia, label: Didascalia, type: string }
-          - { name: immagine, label: Foto, type: image }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: testo, label: Testo, type: text }
+          - name: icona
+            label: Icona
+            type: select
+            options:
+              values: [barriere, segnaletica, fotovoltaico, antirumore, strade, guardiania, edilizia, mezzi]
+          - { name: in_evidenza, label: Riquadro in evidenza (in rosso), type: boolean }
+      - name: altri
+        label: Altri servizi (tendine a scomparsa)
+        type: object
+        list: true
+        fields:
+          - { name: titolo, label: Titolo tendina, type: string }
+          - { name: voci, label: Voci dell'elenco, type: string, list: true }
 
-  # ============================================================
-  #  SEZIONE 3 — Lavori (i riquadri con foto)
-  # ============================================================
+  # ====== 4 · CHI SIAMO ======
+  - name: chi_siamo
+    label: 4 · Chi siamo
+    type: file
+    path: eurowork-cms/contenuti/chi_siamo.json
+    description: Testo di presentazione, persone e tappe della storia.
+    fields:
+      - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
+      - { name: titolo, label: Titolo, type: string }
+      - { name: paragrafi, label: Paragrafi di testo, type: text, list: true }
+      - name: persone
+        label: Persone
+        type: object
+        list: true
+        fields:
+          - { name: nome, label: Nome, type: string }
+          - { name: ruolo, label: Ruolo, type: string }
+      - name: tappe
+        label: Tappe della storia
+        type: object
+        list: true
+        fields:
+          - { name: anno, label: Anno, type: string }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: testo, label: Testo, type: text }
+          - { name: sigla, label: Sigla nel cerchio (es. '13), type: string }
+          - { name: in_evidenza, label: Tappa in evidenza (in rosso), type: boolean }
+
+  # ====== 5 · ESPERIENZA ======
+  - name: esperienza
+    label: 5 · Esperienza
+    type: file
+    path: eurowork-cms/contenuti/esperienza.json
+    description: Committenti, riconoscimento e tratte stradali con le barre.
+    fields:
+      - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
+      - { name: titolo, label: Titolo, type: string }
+      - { name: testo, label: Testo, type: text }
+      - { name: tratte_titolo, label: "Titoletto sopra le barre (es. Tratte dirette)", type: string }
+      - { name: clienti_titolo, label: Frase sopra i committenti, type: string }
+      - { name: clienti, label: Committenti, type: string, list: true }
+      - { name: premio_titolo, label: Riconoscimento - titolo, type: string }
+      - { name: premio_testo, label: Riconoscimento - testo, type: string }
+      - name: tratte
+        label: Tratte stradali
+        type: object
+        list: true
+        fields:
+          - { name: nome, label: Tratta, type: string }
+          - { name: valore, label: Km o sigla, type: string }
+          - { name: barra, label: Lunghezza barra (0-100; 0 = nessuna barra), type: number }
+
+  # ====== 6 · LAVORI ======
   - name: lavori
-    label: Lavori (riquadri con foto)
+    label: 6 · Lavori (riquadri con foto)
     type: file
     path: eurowork-cms/contenuti/lavori.json
     description: I riquadri con foto della sezione Lavori. Premi Save quando hai finito.
@@ -261,3 +140,125 @@ content:
             type: select
             options:
               values: [alto, centro, basso]
+
+  # ====== 7 · GALLERIA ======
+  - name: galleria
+    label: 7 · Galleria foto
+    type: file
+    path: eurowork-cms/contenuti/galleria.json
+    description: Le foto che scorrono nella sezione Galleria. Aggiungine o togline quante vuoi.
+    fields:
+      - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
+      - { name: titolo, label: Titolo sezione, type: string }
+      - { name: testo, label: Testo sotto il titolo, type: text }
+      - { name: scorrimento_automatico, label: Scorrimento automatico, type: boolean }
+      - name: foto
+        label: Foto
+        type: object
+        list: true
+        description: Premi + per aggiungere una foto.
+        fields:
+          - { name: didascalia, label: Didascalia, type: string }
+          - { name: immagine, label: Foto, type: image }
+
+  # ====== 8 · QUALIFICAZIONI ======
+  - name: qualificazioni
+    label: 8 · Qualificazioni
+    type: file
+    path: eurowork-cms/contenuti/qualificazioni.json
+    description: Le certificazioni e le classifiche SOA.
+    fields:
+      - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
+      - { name: titolo, label: Titolo sezione, type: string }
+      - name: elenco
+        label: Qualificazioni
+        type: object
+        list: true
+        fields:
+          - { name: titolo, label: Nome (es. SOA OS12-A), type: string }
+          - { name: testo, label: Descrizione, type: string }
+
+  # ====== 9 · CONTATTI ======
+  - name: contatti
+    label: 9 · Contatti
+    type: file
+    path: eurowork-cms/contenuti/contatti.json
+    description: Indirizzo, telefono, email e orari mostrati in fondo al sito.
+    fields:
+      - { name: indirizzo, label: Indirizzo (via e civico), type: string }
+      - { name: cap_citta, label: CAP e città, type: string }
+      - { name: telefono, label: Telefono, type: string }
+      - { name: cellulare, label: Cellulare, type: string }
+      - { name: email, label: Email, type: string }
+      - name: emails
+        label: Altre email (per reparto o persona)
+        type: object
+        list: true
+        description: Aggiungi altri indirizzi, ognuno con un'etichetta. Premi + per aggiungerne.
+        fields:
+          - { name: etichetta, label: Etichetta (es. Amministrazione), type: string }
+          - { name: indirizzo, label: Indirizzo email, type: string }
+      - { name: pec, label: PEC (lascia vuoto se non c'è), type: string }
+      - { name: orari, label: Orari, type: text, description: "Vai a capo per separare le righe. Lascia vuoto per nascondere gli orari." }
+      - { name: titolo_riquadro, label: Riquadro finale - titolo, type: string }
+      - { name: testo_riquadro, label: Riquadro finale - testo, type: text }
+      - name: etichette
+        label: Diciture e pulsanti (si cambiano di rado)
+        type: object
+        description: Le piccole scritte fisse della sezione contatti. Lascia vuoto un campo per tenere la scritta attuale.
+        fields:
+          - { name: cta, label: "Etichetta sopra il titolo del riquadro (es. Lavoriamo insieme)", type: string }
+          - { name: btn_email, label: "Pulsante email (es. Scrivici)", type: string }
+          - { name: btn_telefono, label: "Pulsante telefono (es. Chiamaci)", type: string }
+          - { name: sede, label: "Dicitura 'Sede legale'", type: string }
+          - { name: telefono, label: "Dicitura 'Telefono e fax'", type: string }
+          - { name: email, label: "Dicitura 'Email'", type: string }
+          - { name: orari, label: "Dicitura 'Orari'", type: string }
+          - { name: seguici, label: "Dicitura 'Seguici'", type: string }
+          - { name: cell, label: "Scritta dopo il cellulare (es. (cell.))", type: string }
+
+  # ====== 10 · SOCIAL ======
+  - name: social
+    label: 10 · Social (Facebook, Instagram, LinkedIn)
+    type: file
+    path: eurowork-cms/contenuti/social.json
+    description: Incolla l'indirizzo completo delle vostre pagine. Lascia vuoto un campo per non mostrare quell'icona.
+    fields:
+      - { name: facebook, label: Facebook, type: string, description: "Es. https://www.facebook.com/nomepagina" }
+      - { name: instagram, label: Instagram, type: string, description: "Es. https://www.instagram.com/nomeprofilo" }
+      - { name: linkedin, label: LinkedIn, type: string, description: "Es. https://www.linkedin.com/company/nomeazienda" }
+
+  # ====== 11 · MENU IN ALTO ======
+  - name: menu
+    label: 11 · Menù in alto
+    type: file
+    path: eurowork-cms/contenuti/menu.json
+    description: Le voci cliccabili del menù in cima al sito. Si modificano raramente.
+    fields:
+      - { name: servizi, label: "Voce 'Servizi'", type: string }
+      - { name: azienda, label: "Voce 'Azienda'", type: string }
+      - { name: lavori, label: "Voce 'Lavori'", type: string }
+      - { name: galleria, label: "Voce 'Galleria'", type: string }
+      - { name: contatti, label: "Voce 'Contatti'", type: string }
+
+  # ====== 12 · GOOGLE (SEO) ======
+  - name: seo
+    label: 12 · Google (titolo e descrizione)
+    type: file
+    path: eurowork-cms/contenuti/seo.json
+    description: Come appare il sito nei risultati di Google. Si modifica raramente.
+    fields:
+      - { name: titolo, label: Titolo su Google, type: string }
+      - { name: descrizione, label: Descrizione su Google, type: text }
+
+  # ====== 13 · DATI SOCIETARI ======
+  - name: dati_societari
+    label: 13 · Dati societari (piè di pagina)
+    type: file
+    path: eurowork-cms/contenuti/dati_societari.json
+    description: Dati legali mostrati in fondo al sito. Si modificano raramente.
+    fields:
+      - { name: ragione_sociale, label: Ragione sociale, type: string }
+      - { name: piva_cf, label: P.IVA e C.F., type: string }
+      - { name: rea, label: REA, type: string }
+      - { name: camera_commercio, label: Camera di commercio, type: string }
