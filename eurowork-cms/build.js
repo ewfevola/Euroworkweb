@@ -12,7 +12,7 @@ const LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAFbCAYAAABF3D9S
 
 // Ogni sezione del sito e un file separato in contenuti/ (modificabile da Pages CMS).
 const d = {};
-['apertura','numeri','servizi','chi_siamo','esperienza','qualificazioni','contatti','social','galleria','lavori','menu','seo','dati_societari'].forEach((k) => {
+['apertura','numeri','servizi','chi_siamo','esperienza','qualificazioni','contatti','social','galleria','lavori','menu','seo','dati_societari','privacy'].forEach((k) => {
   try { d[k] = JSON.parse(fs.readFileSync(path.join(ROOT, 'contenuti', k + '.json'), 'utf8')); } catch (e) {}
 });
 // Compatibilita: se esiste ancora un vecchio sito.json unico, riempi le sezioni mancanti.
@@ -31,6 +31,7 @@ const num = (t) => { const m = String(t ?? '').match(/^\s*([\d.,]+)(.*)$/); retu
 const a = d.apertura || {}, sv = d.servizi || {}, cs = d.chi_siamo || {}, es = d.esperienza || {};
 const lv = d.lavori || {}, g = d.galleria || {}, q = d.qualificazioni || {}, c = d.contatti || {}, ds = d.dati_societari || {}, social = d.social || {};
 const mn = d.menu || {}, ce = c.etichette || {};
+const pr = d.privacy || {};
 const fotoG = lista(g.foto).filter((f) => f && f.immagine);
 const heroImgs = [...new Set([a.foto, ...lista(lv.elenco).map((l)=>l.foto), ...fotoG.map((f)=>f.immagine)].filter(Boolean))].slice(0,5);
 
@@ -57,9 +58,6 @@ const html = `<!doctype html>
 <meta name="description" content="${esc(d.seo?.descrizione)}">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <meta name="theme-color" content="#0e0e0f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stile.css">
 </head>
 <body>
@@ -215,7 +213,7 @@ ${fotoG.length ? `<section id="galleria" class="sez galleria-sez">
 <footer>
   <div class="wrap">
     ${socialRow()}
-    <span>© <span id="anno"></span> ${esc(ds.ragione_sociale)} · P.IVA e C.F. ${esc(ds.piva_cf)} · REA ${esc(ds.rea)} · ${esc(ds.camera_commercio)}</span>
+    <span>© <span id="anno"></span> ${esc(ds.ragione_sociale)} · P.IVA e C.F. ${esc(ds.piva_cf)} · REA ${esc(ds.rea)} · ${esc(ds.camera_commercio)} · <a class="pp" href="privacy.html">${esc(pr.link_footer||'Privacy e Cookie')}</a></span>
   </div>
 </footer>
 
@@ -253,6 +251,14 @@ ${fotoG.length ? `<section id="galleria" class="sez galleria-sez">
     gal.addEventListener('touchstart',ferma,{passive:true}); parti();
   });
 </script>
+
+<div class="cookie" id="cookie" hidden>
+  <p>${esc(pr.banner_testo||'Questo sito utilizza solo cookie tecnici necessari al suo funzionamento.')} <a href="privacy.html">${esc(pr.link_footer||'Privacy e Cookie')}</a></p>
+  <button type="button" id="cookie-ok">${esc(pr.banner_ok||'Ho capito')}</button>
+</div>
+<script>
+(function(){try{var k='eurowork_cookie_ok';var b=document.getElementById('cookie');if(!b)return;if(localStorage.getItem(k)!=='1')b.hidden=false;var ok=document.getElementById('cookie-ok');if(ok)ok.addEventListener('click',function(){try{localStorage.setItem(k,'1')}catch(e){}b.hidden=true;});}catch(e){}})();
+</script>
 </body>
 </html>
 `;
@@ -260,6 +266,46 @@ ${fotoG.length ? `<section id="galleria" class="sez galleria-sez">
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
+
+// ----- Pagina Privacy e Cookie Policy -----
+const htmlPrivacy = `<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(pr.titolo||'Privacy e Cookie Policy')} — ${esc(ds.ragione_sociale||'EUROWORK')}</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="theme-color" content="#0e0e0f">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body class="pagina-legale">
+<header id="header" class="su">
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="EUROWORK"><img src="${LOGO}" alt="EUROWORK"></a>
+    <nav><ul id="menu"><li><a href="index.html">\u2190 Torna al sito</a></li></ul></nav>
+  </div>
+</header>
+<main>
+  <article class="doc-legale">
+    <div class="data">Ultimo aggiornamento: ${esc(pr.aggiornamento)}</div>
+    <h1>${esc(pr.titolo||'Privacy e Cookie Policy')}</h1>
+    <p class="intro">${br(pr.intro)}</p>
+    ${lista(pr.sezioni).map((x)=>`<h2>${esc(x.titolo)}</h2><p>${br(x.testo)}</p>`).join('')}
+    <a class="doc-torna" href="index.html">\u2190 Torna alla home</a>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    ${socialRow()}
+    <span>\u00a9 <span id="anno2"></span> ${esc(ds.ragione_sociale)} \u00b7 P.IVA e C.F. ${esc(ds.piva_cf)} \u00b7 REA ${esc(ds.rea)} \u00b7 ${esc(ds.camera_commercio)}</span>
+  </div>
+</footer>
+<script>document.getElementById('anno2').textContent=new Date().getFullYear();</script>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(OUT, 'privacy.html'), htmlPrivacy);
 fs.copyFileSync(path.join(ROOT, 'stile.css'), path.join(OUT, 'stile.css'));
 fs.cpSync(path.join(ROOT, 'img'), path.join(OUT, 'img'), { recursive: true });
 // sitemap.xml e robots.txt per Google
