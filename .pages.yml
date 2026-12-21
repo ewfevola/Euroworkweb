@@ -24,6 +24,7 @@ content:
           - { name: titolo, label: Titolo grande, type: string }
           - { name: testo, label: Frase sotto il titolo, type: text }
           - { name: etichetta, label: Etichetta piccola sopra il titolo, type: string }
+          - { name: scopri, label: "Pulsante 'Scopri cosa facciamo' (sotto la frase)", type: string }
           - { name: foto, label: Prima foto dello slideshow, type: image, description: "Le altre foto dello slideshow sono prese in automatico da Lavori e Galleria." }
           - { name: descrizione_foto, label: Descrizione della foto (per chi non vede e per Google), type: string }
           - { name: badge_alto_titolo, label: Etichetta sulla foto (in alto) - titolo, type: string }
@@ -54,6 +55,20 @@ content:
           - { name: orari, label: Orari, type: text, description: "Vai a capo per separare le righe. Lascia vuoto per nascondere gli orari." }
           - { name: titolo_riquadro, label: Riquadro finale - titolo, type: string }
           - { name: testo_riquadro, label: Riquadro finale - testo, type: text }
+          - name: etichette
+            label: Diciture e pulsanti (si cambiano di rado)
+            type: object
+            description: Le piccole scritte fisse della sezione contatti. Lascia vuoto un campo per tenere la scritta attuale.
+            fields:
+              - { name: cta, label: "Etichetta sopra il titolo del riquadro (es. Lavoriamo insieme)", type: string }
+              - { name: btn_email, label: "Pulsante email (es. Scrivici)", type: string }
+              - { name: btn_telefono, label: "Pulsante telefono (es. Chiamaci)", type: string }
+              - { name: sede, label: "Dicitura 'Sede legale'", type: string }
+              - { name: telefono, label: "Dicitura 'Telefono e fax'", type: string }
+              - { name: email, label: "Dicitura 'Email'", type: string }
+              - { name: orari, label: "Dicitura 'Orari'", type: string }
+              - { name: seguici, label: "Dicitura 'Seguici'", type: string }
+              - { name: cell, label: "Scritta dopo il cellulare (es. (cell.))", type: string }
 
       # ---------- 3. SOCIAL ----------
       - name: social
@@ -81,6 +96,7 @@ content:
         type: object
         description: L'elenco dei servizi e le tendine con gli altri lavori.
         fields:
+          - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
           - { name: titolo, label: Titolo sezione, type: string }
           - { name: testo, label: Testo introduttivo, type: text }
           - name: elenco
@@ -110,6 +126,7 @@ content:
         type: object
         description: Testo di presentazione, persone e tappe della storia.
         fields:
+          - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
           - { name: titolo, label: Titolo, type: string }
           - { name: paragrafi, label: Paragrafi di testo, type: text, list: true }
           - name: persone
@@ -136,8 +153,10 @@ content:
         type: object
         description: Committenti, riconoscimento e tratte stradali con le barre.
         fields:
+          - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
           - { name: titolo, label: Titolo, type: string }
           - { name: testo, label: Testo, type: text }
+          - { name: tratte_titolo, label: "Titoletto sopra le barre (es. Tratte dirette)", type: string }
           - { name: clienti_titolo, label: Frase sopra i committenti, type: string }
           - { name: clienti, label: Committenti, type: string, list: true }
           - { name: premio_titolo, label: Riconoscimento - titolo, type: string }
@@ -157,6 +176,7 @@ content:
         type: object
         description: Le certificazioni e le classifiche SOA.
         fields:
+          - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
           - { name: titolo, label: Titolo sezione, type: string }
           - name: elenco
             label: Qualificazioni
@@ -185,6 +205,17 @@ content:
           - { name: rea, label: REA, type: string }
           - { name: camera_commercio, label: Camera di commercio, type: string }
 
+      - name: menu
+        label: Impostazioni · Menù in alto
+        type: object
+        description: Le voci cliccabili del menù in cima al sito. Si modificano raramente.
+        fields:
+          - { name: servizi, label: "Voce 'Servizi'", type: string }
+          - { name: azienda, label: "Voce 'Azienda'", type: string }
+          - { name: lavori, label: "Voce 'Lavori'", type: string }
+          - { name: galleria, label: "Voce 'Galleria'", type: string }
+          - { name: contatti, label: "Voce 'Contatti'", type: string }
+
   # ============================================================
   #  SEZIONE 2 — Galleria foto (sezione a parte)
   # ============================================================
@@ -194,6 +225,7 @@ content:
     path: eurowork-cms/contenuti/galleria.json
     description: Le foto che scorrono nella sezione Galleria del sito. Aggiungine o togline quante vuoi. Premi Save quando hai finito.
     fields:
+      - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
       - { name: titolo, label: Titolo sezione, type: string }
       - { name: testo, label: Testo sotto il titolo, type: text }
       - { name: scorrimento_automatico, label: Scorrimento automatico, type: boolean }
@@ -215,6 +247,7 @@ content:
     path: eurowork-cms/contenuti/lavori.json
     description: I riquadri con foto della sezione Lavori. Premi Save quando hai finito.
     fields:
+      - { name: etichetta, label: Etichetta piccola rossa (sopra il titolo), type: string }
       - { name: titolo, label: Titolo sezione, type: string }
       - name: elenco
         label: Riquadri
